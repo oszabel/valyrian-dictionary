@@ -311,6 +311,17 @@ document.addEventListener("change", (e) => {
 // Never let Enter inside a text field submit a form and reload the page.
 document.addEventListener("submit", (e) => e.preventDefault());
 
+const wordInput = document.getElementById("word");
+const audioInput = document.getElementById("audioURL");
+let lastSugggestion = "";
+
+wordInput.addEventListener("input", () => { 
+  const key = wordInput.value.normalize("NFD").replace(/\p{Mn}/gu, "").toLowerCase().trim().replace(/\s/g, "-");
+  const suggestion = key ? `audio/${key}.mp3` : "";
+  if (audioInput.value === "" || audioInput.value === lastSugggestion) audioInput.value = suggestion;
+  lastSugggestion = suggestion;
+});
+
 // CSS SQUIRCLE
 // if (!CSS.supports("corner-shape", "squircle")) {
 //   const n = 4;
